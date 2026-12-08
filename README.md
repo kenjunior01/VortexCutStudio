@@ -38,3 +38,13 @@ A aplicação é proprietária. É permitido descarregar, instalar e usar o inst
 ## Ajuda
 
 Para reportar um problema, abra uma [issue](https://github.com/kenjunior01/VortexCutStudio/issues) e inclua a versão do Windows e os passos para reproduzi-lo. Não anexe vídeos privados ou dados pessoais.
+
+## Upgrade de arquitetura
+
+Este repositório público distribui o instalador e a documentação da aplicação; o código-fonte da aplicação, as migrações e as integrações de runtime não estão publicados neste checkout. A preparação técnica para a próxima fase está em:
+
+- [Auditoria de preparação para o upgrade](docs/UPGRADE-READINESS.md)
+- [Arquitetura de dados proposta](docs/DATABASE-ARCHITECTURE.md)
+- [Mapa de integração NVIDIA](docs/NVIDIA-INTEGRATION-MAP.md)
+
+Para implementar o upgrade no produto é necessário disponibilizar o repositório que gera o instalador.
