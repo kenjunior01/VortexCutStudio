@@ -2,7 +2,20 @@
 
 ![VortexCut Studio 16.1 — Photo Studio+](preview-v16.0.png)
 
-Editor de vídeo + editor de imagem para Windows. Este repositório publica o instalador; o código-fonte da aplicação não é disponibilizado aqui.
+Editor de vídeo + editor de imagem para Windows, com app web de edição por IA (Next.js). Este repositório publica o instalador oficial e o **código-fonte completo** do projeto (app web + app desktop).
+
+## Código-fonte
+
+| Componente | Tecnologias | Caminho | Como correr |
+| --- | --- | --- | --- |
+| **VortexCut Web** — editor de vídeo com copiloto de IA, geração de vídeo/imagem/narração, timeline completa | Next.js (App Router) + TypeScript + Tailwind + Prisma | raiz do repositório (`src/`) | `bun install` e depois `bun run dev` → http://localhost:3000 |
+| **VortexCut Desktop** — app nativa Windows (instalador nas Releases) | Python 3 + Qt | `vortexcut-desktop/` | `pip install -r vortexcut-desktop/requirements.txt` e depois `python main.py` |
+
+Notas de configuração:
+
+- Copia `.env.example` para `.env.local` e preenche as variáveis que quiseres usar. Sem chaves de API, as funções de IA continuam a funcionar em modo básico com os motores internos; com `NVIDIA_API_KEY` ficam ativas as lanes de geração NVIDIA.
+- A base de dados SQLite (Prisma) usa a pasta `db/` (ignorada pelo git); cria a pasta localmente se não existir após clonar.
+- Ficheiros binários grandes (fontes, executáveis, multimédia de demonstração) não estão no repositório; os instaladores oficiais continuam disponíveis em [Releases](https://github.com/kenjunior01/VortexCutStudio/releases/latest).
 
 ## Versão atual: 16.1 "Photo Studio+" — vídeo + edição de imagens completa
 
@@ -41,10 +54,8 @@ Para reportar um problema, abra uma [issue](https://github.com/kenjunior01/Vorte
 
 ## Upgrade de arquitetura
 
-Este repositório público distribui o instalador e a documentação da aplicação; o código-fonte da aplicação, as migrações e as integrações de runtime não estão publicados neste checkout. A preparação técnica para a próxima fase está em:
+O código-fonte da aplicação web e da app desktop está agora publicado neste repositório, incluindo as migrações e as integrações de runtime. A preparação técnica para a próxima fase está documentada em:
 
 - [Auditoria de preparação para o upgrade](docs/UPGRADE-READINESS.md)
 - [Arquitetura de dados proposta](docs/DATABASE-ARCHITECTURE.md)
 - [Mapa de integração NVIDIA](docs/NVIDIA-INTEGRATION-MAP.md)
-
-Para implementar o upgrade no produto é necessário disponibilizar o repositório que gera o instalador.
