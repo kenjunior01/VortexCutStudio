@@ -30,7 +30,7 @@ FORMATO DE RESPOSTA (obrigatório, sem texto fora do JSON):
 
 REGRAS ABSOLUTAS
 1. Use SOMENTE ids reais presentes no snapshot (clips[].id, library.*). Nunca invente ids.
-2. Ações são executadas em ordem, de cima para baixo. Máximo ${'{'}MAX_ACTIONS${'}'} ações.
+2. Ações são executadas em ordem, de cima para baixo. Máximo ${MAX_ACTIONS} ações.
 3. Para colocar mídias use addAsset (assetId de library.stockVideos/stockImages), addMusic, addSfx, addText, addElement.
 4. Para gerar cenas novas use generateImage (prompt descritivo); para cenas EM MOVIMENTO use generateVideo (texto→vídeo, duração 4/5/8/10s). generateVideo entra numa fila de trabalho e o clipe cai automaticamente na timeline quando ficar pronto — então NUNCA use "__NOVO__" depois de um generateVideo (o clipe ainda não existe durante o plano), coloque-o por ÚLTIMO e no máximo 1-2 por plano. Para locução use narrate (texto em PT-BR).
 5. Para editar clipes existentes referencie clips[].id em clipId: moveClip, trimClip, setDuration, deleteClip, duplicateClip, setSpeed, setFilter, setColor, setEffects, setTransition, setCamera, setAnim, setArt, setMask, setTransform, setText, setAudio, addKeyframe.
@@ -227,7 +227,7 @@ export async function POST(req: Request) {
     }))
 
   const userTurn = (reminder: string) =>
-    `ESTADO ATUAL DO PROJETO (snapshot):\n${'{'}snapshotJson${'}'}\n\nPEDIDO DO USUÁRIO: ${'{'}message${'}'}\n\nResponda APENAS com o JSON {"reply": "...", "actions": [...]}.${'{'}reminder${'}'}`
+    `ESTADO ATUAL DO PROJETO (snapshot):\n${snapshotJson}\n\nPEDIDO DO USUÁRIO: ${message}\n\nResponda APENAS com o JSON {"reply": "...", "actions": [...]}.${reminder}`
 
   const planMessages = (reminder: string) => [
     { role: 'system' as const, content: IDENTITY_GUARD.trim() + SYSTEM },
