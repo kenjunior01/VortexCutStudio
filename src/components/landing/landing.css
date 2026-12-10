@@ -1,0 +1,1242 @@
+/* ===== VortexCut Studio — landing page effects =====
+   V22 "THE REEL" — editorial cinema redesign.
+   Language shift: glassy-aurora SaaS → film-production editorial.
+   Slates (REEL 01…), serif display headlines, filmstrip marquee,
+   editorial stats band, registration-tick cards, EDL table,
+   cinema-screen CTA, end-credits footer.
+   Brand hue stays ONE path (violet → indigo → cyan); emerald = live only. */
+
+/* ---------- theme toggle ---------- */
+.vc-theme-toggle {
+  background: color-mix(in oklab, var(--muted-foreground) 12%, transparent);
+  border: 1px solid var(--vc-card-border);
+  color: var(--foreground);
+}
+.vc-theme-toggle:hover {
+  border-color: color-mix(in oklab, var(--vc-brand) 45%, transparent);
+}
+.vc-theme-thumb {
+  background: linear-gradient(135deg, var(--vc-brand), var(--vc-brand2));
+  color: #fff;
+}
+
+/* ---------- navbar glass (stronger than cards so content never bleeds through) ---------- */
+.vc-nav-glass {
+  background: color-mix(in oklab, var(--vc-page-bg) 80%, transparent);
+  border: 1px solid var(--vc-card-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 10px 40px -18px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- brand tokens ----------
+   ONE hue path (violet → indigo → cyan). Day mode is warm "screenplay paper",
+   night mode is cinema black. Serif display stack — no font download. */
+:root {
+  --vc-brand: #8b5cf6;
+  --vc-accent: #6366f1;
+  --vc-brand2: #22d3ee;
+  --vc-brand3: #22d3ee;
+  --vc-live: #34d399;
+  --vc-font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, ui-serif, 'Times New Roman', serif;
+  --vc-page-bg: #f7f4ed;
+  --vc-card-bg: rgba(255, 254, 250, 0.8);
+  --vc-card-bg-solid: #fffefb;
+  --vc-card-border: rgba(93, 63, 168, 0.16);
+  --vc-card-border-strong: rgba(93, 63, 168, 0.4);
+  --vc-glow: rgba(139, 92, 246, 0.22);
+}
+
+.dark {
+  --vc-page-bg: #07070c;
+  --vc-card-bg: rgba(255, 255, 255, 0.045);
+  --vc-card-bg-solid: #101018;
+  --vc-card-border: rgba(255, 255, 255, 0.09);
+  --vc-card-border-strong: rgba(139, 92, 246, 0.45);
+  --vc-glow: rgba(139, 92, 246, 0.32);
+}
+
+/* ---------- page base ---------- */
+.vc-landing {
+  background: var(--vc-page-bg);
+  color: var(--foreground);
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* ---------- V22 editorial display type ---------- */
+.vc-display {
+  font-family: var(--vc-font-display);
+  letter-spacing: -0.012em;
+}
+
+/* ---------- V22 production-slate chips ---------- */
+.vc-reel-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: var(--vc-brand);
+  border: 1px solid color-mix(in oklab, var(--vc-brand) 42%, transparent);
+  background: color-mix(in oklab, var(--vc-brand) 9%, transparent);
+}
+.dark .vc-reel-chip { color: #a78bfa; }
+.vc-reel-kicker {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.vc-reel-rule {
+  height: 1px;
+  flex: 1;
+  background: var(--vc-card-border-strong);
+  opacity: 0.5;
+}
+
+/* ---------- aurora background (toned for the editorial stage) ---------- */
+.vc-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.vc-aurora .blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.38;
+  will-change: transform;
+}
+.dark .vc-aurora .blob {
+  opacity: 0.28;
+  filter: blur(110px);
+}
+.vc-aurora .b1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+  top: -140px; left: -80px;
+  animation: vcDrift1 16s ease-in-out infinite alternate;
+}
+.vc-aurora .b2 {
+  width: 460px; height: 460px;
+  background: radial-gradient(circle, #22d3ee 0%, transparent 70%);
+  top: 60px; right: -100px;
+  animation: vcDrift2 19s ease-in-out infinite alternate;
+}
+.vc-aurora .b3 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  bottom: -180px; left: 30%;
+  animation: vcDrift3 22s ease-in-out infinite alternate;
+}
+@keyframes vcDrift1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(120px, 80px) scale(1.15); }
+}
+@keyframes vcDrift2 {
+  0% { transform: translate(0, 0) scale(1.1); }
+  100% { transform: translate(-140px, 60px) scale(0.95); }
+}
+@keyframes vcDrift3 {
+  0% { transform: translate(0, 0) scale(0.9); }
+  100% { transform: translate(80px, -90px) scale(1.2); }
+}
+
+/* grid overlay */
+.vc-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+  pointer-events: none;
+}
+
+/* floating particles */
+.vc-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--vc-brand), var(--vc-brand2));
+  opacity: 0;
+  animation: vcParticleFloat linear infinite;
+}
+@keyframes vcParticleFloat {
+  0% { transform: translateY(30px) scale(0.6); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+}
+
+/* ---------- cards: paper surfaces (editorial print look) ---------- */
+.vc-glass {
+  background: var(--vc-card-bg);
+  border: 1px solid var(--vc-card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* spotlight card — mouse-tracking radial glow */
+.vc-spot {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(.2,.9,.3,1.2), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.vc-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--vc-glow), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.vc-spot:hover::before { opacity: 1; }
+.vc-spot:hover {
+  transform: translateY(-5px);
+  border-color: var(--vc-card-border-strong);
+  box-shadow: 0 18px 48px -18px var(--vc-glow), 0 6px 24px -12px rgba(0,0,0,0.35);
+}
+.vc-spot > * { position: relative; z-index: 1; }
+
+/* registration corner ticks — the V22 replacement for the conic ring.
+   Four L-shaped marks appear on hover, like print registration marks. */
+.vc-ring {
+  position: relative;
+}
+.vc-ring::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: inherit;
+  pointer-events: none;
+  --vc-tick: color-mix(in oklab, var(--vc-brand) 62%, transparent);
+  background-image:
+    linear-gradient(var(--vc-tick), var(--vc-tick)),
+    linear-gradient(var(--vc-tick), var(--vc-tick)),
+    linear-gradient(var(--vc-tick), var(--vc-tick)),
+    linear-gradient(var(--vc-tick), var(--vc-tick)),
+    linear-gradient(var(--vc-tick), var(--vc-tick)),
+    linear-gradient(var(--vc-tick), var(--vc-tick)),
+    linear-gradient(var(--vc-tick), var(--vc-tick)),
+    linear-gradient(var(--vc-tick), var(--vc-tick));
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    16px 1.5px, 1.5px 16px,
+    16px 1.5px, 1.5px 16px,
+    16px 1.5px, 1.5px 16px,
+    16px 1.5px, 1.5px 16px;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+.vc-ring:hover::after { opacity: 0.85; }
+
+/* icon chip — one unified brand gradient for every card (no rainbow) */
+.vc-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--vc-brand), var(--vc-accent) 55%, var(--vc-brand2));
+  box-shadow: 0 8px 22px -8px color-mix(in oklab, var(--vc-brand) 70%, transparent);
+  transition: transform 0.35s cubic-bezier(.2,.9,.3,1.3);
+}
+.vc-spot:hover .vc-chip {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+/* mono card index — registration number (F.01 / AI.07 / T.03 / B.05) */
+.vc-idx {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: color-mix(in oklab, var(--vc-brand) 62%, var(--muted-foreground));
+  border: 1px dashed color-mix(in oklab, var(--vc-brand) 32%, transparent);
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.dark .vc-idx { color: #a78bfa; }
+
+/* ---------- gradient text ---------- */
+.vc-gradient-text {
+  background: linear-gradient(92deg, var(--vc-brand) 0%, var(--vc-accent) 45%, var(--vc-brand2) 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vcTextShift 6s ease-in-out infinite alternate;
+}
+@keyframes vcTextShift {
+  from { background-position: 0% center; }
+  to { background-position: 100% center; }
+}
+
+/* ---------- buttons ---------- */
+.vc-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--vc-brand), var(--vc-brand2));
+  color: #fff;
+  box-shadow: 0 10px 30px -10px var(--vc-glow), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+.vc-btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 40px -12px var(--vc-glow), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.vc-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  animation: vcShine 3.2s ease-in-out infinite;
+}
+@keyframes vcShine {
+  0%, 60% { left: -80%; }
+  100% { left: 140%; }
+}
+.vc-btn-ghost {
+  background: var(--vc-card-bg);
+  border: 1px solid var(--vc-card-border);
+  color: var(--foreground);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.vc-btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--vc-card-border-strong);
+  box-shadow: 0 10px 30px -14px var(--vc-glow);
+}
+
+/* ---------- hero badge ---------- */
+.vc-badge {
+  background: var(--vc-card-bg);
+  border: 1px solid var(--vc-card-border-strong);
+  backdrop-filter: blur(10px);
+}
+.vc-badge .dot {
+  width: 8px; height: 8px; border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: vcPulseDot 2s ease-out infinite;
+}
+@keyframes vcPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); }
+  100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+}
+
+/* ---------- editor mockup ---------- */
+.vc-mock {
+  background: #0b0b12;
+  border: 1px solid var(--vc-card-border-strong);
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,0.55), 0 0 80px -20px var(--vc-glow);
+  transform: perspective(1400px) rotateX(4deg) rotateY(-3deg);
+  transition: transform 0.6s cubic-bezier(.2,.9,.3,1.1);
+  color: #e4e4e7;
+}
+.vc-mock:hover {
+  transform: perspective(1400px) rotateX(0deg) rotateY(0deg) translateY(-4px);
+}
+.vc-mock-playhead {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #22d3ee, #8b5cf6);
+  box-shadow: 0 0 10px rgba(139,92,246,0.8);
+  animation: vcPlayhead 9s linear infinite;
+}
+@keyframes vcPlayhead {
+  from { left: 6%; }
+  to { left: 94%; }
+}
+.vc-wave span {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to top, #8b5cf6, #22d3ee);
+  animation: vcWave 1.1s ease-in-out infinite alternate;
+}
+@keyframes vcWave {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+.vc-float-badge {
+  background: var(--vc-card-bg-solid);
+  border: 1px solid var(--vc-card-border-strong);
+  box-shadow: 0 14px 40px -14px var(--vc-glow);
+  animation: vcBob 5s ease-in-out infinite;
+}
+.vc-float-badge.b2 { animation-delay: -2.2s; }
+@keyframes vcBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- AI roadmap panel ---------- */
+.vc-ai-panel {
+  background:
+    radial-gradient(900px circle at 15% 0%, rgba(139,92,246,0.14), transparent 55%),
+    radial-gradient(800px circle at 90% 100%, rgba(34,211,238,0.10), transparent 55%),
+    var(--vc-card-bg-solid);
+  border: 1px solid var(--vc-card-border-strong);
+}
+
+/* status chips */
+.vc-chip-live {
+  background: color-mix(in oklab, var(--vc-live) 12%, transparent);
+  color: #10b981;
+  border: 1px solid color-mix(in oklab, var(--vc-live) 35%, transparent);
+}
+.vc-chip-soon {
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--vc-brand);
+  border: 1px solid color-mix(in oklab, var(--vc-brand) 40%, transparent);
+}
+.dark .vc-chip-live { color: #34d399; }
+
+/* ---------- step numbers (serif gradient) ---------- */
+.vc-step-num {
+  font-family: var(--vc-font-display);
+  background: linear-gradient(160deg, var(--vc-brand), var(--vc-brand2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.85;
+}
+
+/* ---------- marquee strip ---------- */
+.vc-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+.vc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: vcMarquee 26s linear infinite;
+}
+.vc-marquee:hover .vc-marquee-track { animation-play-state: paused; }
+@keyframes vcMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- V22 filmstrip — the feature ticker as an actual film strip ---------- */
+.vc-filmstrip {
+  position: relative;
+  border-radius: 14px;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent 34%),
+    #0d0b14;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 21px 4px;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.55);
+}
+.vc-filmstrip::before,
+.vc-filmstrip::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 9px;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.34) 2.5px, transparent 3.1px);
+  background-size: 19px 9px;
+  background-repeat: repeat-x;
+  background-position: center;
+  pointer-events: none;
+}
+.vc-filmstrip::before { top: 6px; }
+.vc-filmstrip::after { bottom: 6px; }
+
+/* ---------- footer ---------- */
+.vc-footer {
+  background: color-mix(in oklab, var(--vc-card-bg-solid) 60%, transparent);
+  border-top: 1px solid var(--vc-card-border);
+}
+.vc-footer-link {
+  color: var(--muted-foreground);
+  transition: color 0.25s, padding-left 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.vc-footer-link:hover {
+  color: var(--foreground);
+  padding-left: 4px;
+}
+
+/* ---------- section titles ---------- */
+.vc-kicker {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  color: var(--vc-brand);
+  letter-spacing: 0.24em;
+}
+.dark .vc-kicker { color: #a78bfa; }
+
+/* ---------- V22 editorial stats band ---------- */
+.vc-stat-band {
+  position: relative;
+  background: var(--vc-card-bg);
+  border: 1px solid var(--vc-card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.vc-stat-head {
+  padding: 14px 18px 0;
+}
+.vc-stat-label {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--muted-foreground);
+}
+.vc-stat-cell { position: relative; }
+/* 2 columns (base) */
+@media (max-width: 639.98px) {
+  .vc-stat-cell:nth-child(even) { border-left: 1px solid var(--vc-card-border); }
+  .vc-stat-cell:nth-child(n+3) { border-top: 1px solid var(--vc-card-border); }
+}
+/* 3 columns */
+@media (min-width: 640px) {
+  .vc-stat-cell:not(:nth-child(3n+1)) { border-left: 1px solid var(--vc-card-border); }
+  .vc-stat-cell:nth-child(n+4) { border-top: 1px solid var(--vc-card-border); }
+}
+/* 6 columns */
+@media (min-width: 1024px) {
+  .vc-stat-cell:not(:first-child) { border-left: 1px solid var(--vc-card-border); }
+  .vc-stat-cell { border-top: 0 !important; }
+}
+
+/* ---------- V22 EDL row index (comparison table) ---------- */
+.vc-edl-idx {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  border-right: 1px solid var(--vc-card-border-strong);
+  padding: 0 10px 0 0;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- V22 end-credits marker ---------- */
+.vc-credit-marker {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin-bottom: 22px;
+}
+
+/* ---------- V22 cinema-screen CTA ---------- */
+.vc-cta-screen {
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(139, 92, 246, 0.38), transparent 55%),
+    radial-gradient(90% 70% at 50% 115%, rgba(34, 211, 238, 0.2), transparent 60%),
+    #0b0912;
+  color: #fff;
+}
+.vc-cta-beam {
+  position: absolute;
+  left: 50%;
+  top: -6%;
+  width: 62%;
+  height: 125%;
+  transform: translateX(-50%);
+  background: conic-gradient(from 142deg at 50% 0%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.15) 34deg,
+    rgba(255, 255, 255, 0.05) 55deg,
+    transparent 78deg);
+  filter: blur(9px);
+  transform-origin: 50% 0%;
+  pointer-events: none;
+  animation: vcCtaBeam 7s ease-in-out infinite alternate;
+}
+@keyframes vcCtaBeam {
+  0% { opacity: 0.55; transform: translateX(-50%) rotate(-1.6deg) scaleX(0.95); }
+  100% { opacity: 0.95; transform: translateX(-50%) rotate(1.6deg) scaleX(1.04); }
+}
+.vc-cta-letterbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: #000;
+  pointer-events: none;
+  z-index: 2;
+}
+.vc-cta-letterbox.tl { top: 0; }
+.vc-cta-letterbox.bl { bottom: 0; }
+.vc-cta-reel {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* scrollbar for landing */
+.vc-landing ::selection {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-aurora .blob,
+  .vc-particle,
+  .vc-mock-playhead,
+  .vc-wave span,
+  .vc-float-badge,
+  .vc-marquee-track,
+  .vc-btn-primary::after,
+  .vc-gradient-text {
+    animation: none !important;
+  }
+}
+
+/* ---------- studio splash ---------- */
+.vc-splash-logo {
+  animation: vcSplashLogo 2.2s ease-in-out infinite;
+}
+@keyframes vcSplashLogo {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(2deg); }
+}
+.vc-splash-track {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.vc-splash-fill {
+  background: linear-gradient(90deg, #8b5cf6, #6366f1, #22d3ee);
+  position: relative;
+  overflow: hidden;
+}
+.vc-splash-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: vcSplashShine 1.4s linear infinite;
+}
+@keyframes vcSplashShine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.vc-splash-tip {
+  animation: vcTipIn 0.45s ease;
+}
+@keyframes vcTipIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- hero: vortex rings behind the brand name ---------- */
+.vc-hero-vortex {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(78vw, 620px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.dark .vc-hero-vortex { opacity: 0.85; }
+.vc-hero-vortex > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+}
+.vc-hero-vortex .vr-glow {
+  background: radial-gradient(circle,
+    rgba(139, 92, 246, 0.15) 0%,
+    rgba(99, 102, 241, 0.08) 40%,
+    transparent 68%);
+  animation: vcBreathe 5.2s ease-in-out infinite;
+}
+.vc-hero-vortex .vr-arc {
+  background: conic-gradient(from 0deg,
+    transparent 0deg,
+    rgba(139, 92, 246, 0.55) 70deg,
+    rgba(34, 211, 238, 0.45) 150deg,
+    rgba(139, 92, 246, 0.28) 205deg,
+    transparent 290deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 92.5%, #000 95.5%, #000 98.5%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 92.5%, #000 95.5%, #000 98.5%, transparent 100%);
+  filter: blur(0.6px);
+  animation: vcVortexSpin 26s linear infinite;
+}
+.vc-hero-vortex .vr-dash {
+  inset: 7.5%;
+  border: 1.5px dashed rgba(139, 92, 246, 0.32);
+  animation: vcVortexSpin 40s linear infinite reverse;
+}
+@keyframes vcVortexSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- hero: cursor glow + vortex canvas ---------- */
+.vc-hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.vc-cursor-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 440px;
+  height: 440px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.14), rgba(34, 211, 238, 0.07) 45%, transparent 70%);
+  will-change: transform;
+}
+
+/* ---------- hero: word hover ---------- */
+.vc-hero-word {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.45);
+  cursor: default;
+}
+.vc-hero-word:hover {
+  transform: translateY(-6px) rotate(-2.5deg) scale(1.07);
+}
+
+/* ---------- hero: emoji reactions ---------- */
+.vc-emoji-float {
+  position: fixed;
+  z-index: 90;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  animation: vcEmojiFloat 1.3s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  will-change: transform, opacity;
+}
+@keyframes vcEmojiFloat {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--ex, 0px)), calc(-50% - 170px)) scale(1.4) rotate(var(--er, 16deg)); }
+}
+.vc-reaction-pill {
+  background: var(--vc-card-bg);
+  border: 1px solid var(--vc-card-border);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4), box-shadow 0.2s, border-color 0.2s;
+}
+.vc-reaction-pill:hover {
+  transform: scale(1.22) translateY(-3px);
+  border-color: var(--vc-card-border-strong);
+  box-shadow: 0 10px 30px -10px var(--vc-glow);
+}
+.vc-reaction-pill:active {
+  transform: scale(0.92);
+}
+
+/* ---------- hero: magnetic buttons ---------- */
+.vc-magnetic {
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+/* ---------- hero: mockup live tilt (vars set by mouse) ---------- */
+.vc-mock {
+  transform: perspective(1400px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -3deg));
+  transition: transform 0.25s ease-out;
+}
+.vc-mock:hover {
+  transform: perspective(1400px)
+    rotateX(calc(var(--rx, 4deg) * 0.35))
+    rotateY(calc(var(--ry, -3deg) * 0.35))
+    translateY(-4px);
+}
+
+/* ================================================================
+   LIVE LAYER — kinetic wordmarks, scroll progress, grain, trail,
+   3D tilt cards, aurora parallax, splash letters
+   ================================================================ */
+
+/* ---------- kinetic wordmark (VORTEXCUT STUDIO / VORTEXAI) ---------- */
+.vc-wordmark {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  perspective: 900px;
+  line-height: 1.05;
+  cursor: default;
+  user-select: none;
+}
+.vc-wordmark .wl {
+  display: inline-block;
+  white-space: pre;
+  background: linear-gradient(115deg, var(--vc-brand) 0%, var(--vc-accent) 50%, var(--vc-brand2) 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vcWaveShift 5.2s ease-in-out infinite;
+  animation-delay: var(--wd, 0s);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.5);
+  will-change: transform;
+  text-shadow: none;
+}
+@keyframes vcWaveShift {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+.vc-wordmark .wl:hover {
+  animation-play-state: paused;
+}
+/* per-letter proximity transform is set inline by JS (translateY + scale + rotateZ) */
+
+/* neon bloom behind the wordmark (blurred duplicate) */
+.vc-wordmark-wrap {
+  position: relative;
+  display: inline-block;
+}
+.vc-wordmark-wrap::before {
+  content: attr(data-name);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  font-size: inherit;
+  color: transparent;
+  background: radial-gradient(circle at 50% 55%, var(--vc-glow), transparent 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(22px);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+  animation: vcBreathe 4.5s ease-in-out infinite;
+}
+@keyframes vcBreathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.vc-wordmark-wrap > * { position: relative; z-index: 1; }
+
+/* ---------- scroll progress bar ---------- */
+.vc-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--vc-brand), var(--vc-accent), var(--vc-brand2));
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px var(--vc-glow);
+}
+
+/* ---------- film grain (cinematic noise overlay) ---------- */
+.vc-noise {
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: vcGrain 0.9s steps(4) infinite;
+}
+@keyframes vcGrain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.4%); }
+  50% { transform: translate(1.6%, -1%); }
+  75% { transform: translate(-1%, -1.8%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- cursor trail dots ---------- */
+.vc-trail-dot {
+  position: fixed;
+  z-index: 85;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--vc-brand), var(--vc-accent), var(--vc-brand2));
+  box-shadow: 0 0 10px var(--vc-glow);
+  animation: vcTrail 0.85s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes vcTrail {
+  0% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.15) translateY(14px); }
+}
+
+/* ---------- SpotCard 3D tilt (vars set by mouse) ---------- */
+.vc-spot {
+  transform-style: preserve-3d;
+}
+.vc-spot:hover {
+  transform: perspective(900px)
+    rotateX(var(--tx, 0deg))
+    rotateY(var(--ty, 0deg))
+    translateY(-5px)
+    scale(1.012);
+}
+
+/* ---------- aurora pointer parallax (wrapper-level, blobs keep drifting) ---------- */
+.vc-aurora-parallax {
+  transform: translate(calc(var(--ax, 0px) * 1), calc(var(--ay, 0px) * 1));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+  will-change: transform;
+}
+
+/* ---------- ghost brand name behind AI panel ---------- */
+.vc-ghost-name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4%;
+  font-size: clamp(4rem, 16vw, 13rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(115deg, rgba(139, 92, 246, 0.11), rgba(99, 102, 241, 0.13) 45%, rgba(34, 211, 238, 0.1));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: vcGhostDrift 11s ease-in-out infinite alternate;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 18%, black 25%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 18%, black 25%, transparent 72%);
+}
+@keyframes vcGhostDrift {
+  from { background-position: 0% center; }
+  to { background-position: 100% center; }
+}
+
+/* ---------- scramble tagline ---------- */
+.vc-scramble {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  letter-spacing: 0.28em;
+}
+.vc-scramble .on {
+  color: var(--vc-brand);
+}
+.dark .vc-scramble .on { color: #a78bfa; }
+
+/* ---------- splash letters ---------- */
+.vc-splash-letter {
+  display: inline-block;
+  white-space: pre;
+  background: linear-gradient(115deg, #8b5cf6 0%, #6366f1 50%, #22d3ee 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vcLetterIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards,
+    vcWaveShift 4.8s ease-in-out infinite;
+  animation-delay: var(--ld, 0s), calc(var(--ld, 0s) + 0.9s);
+}
+@keyframes vcLetterIn {
+  0% { opacity: 0; transform: translateY(34px) rotate(14deg) scale(0.6); filter: blur(8px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); filter: blur(0); }
+}
+
+/* ---------- reduced motion for the live layer ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vc-wordmark .wl,
+  .vc-wordmark-wrap::before,
+  .vc-noise,
+  .vc-ghost-name,
+  .vc-splash-letter {
+    animation: none !important;
+  }
+  .vc-trail-dot { display: none; }
+}
+
+/* ================================================================
+   CINEMATIC RENDER LAYER — beam sweep over the wordmark, mockup
+   render HUD, scanline sweep, film-quality chrome
+   ================================================================ */
+
+/* light beam sweeping across the brand name every few seconds */
+.vc-hero-beam {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -35%;
+  width: 26%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.05) 70%,
+    transparent 100%);
+  filter: blur(6px);
+  transform: skewX(-18deg);
+  mix-blend-mode: overlay;
+  animation: vcBeamSweep 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 1.6s;
+}
+@keyframes vcBeamSweep {
+  0%, 55% { left: -35%; opacity: 0; }
+  62% { opacity: 1; }
+  86% { left: 118%; opacity: 1; }
+  87%, 100% { left: 118%; opacity: 0; }
+}
+
+/* scanline sweep inside the mockup preview (CRT/film-look) */
+.vc-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.vc-scanline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(to bottom,
+    transparent,
+    rgba(139, 92, 246, 0.10) 45%,
+    rgba(34, 211, 238, 0.16) 55%,
+    transparent);
+  animation: vcScan 4.2s linear infinite;
+}
+@keyframes vcScan {
+  from { top: -25%; }
+  to { top: 105%; }
+}
+
+/* mono HUD chrome over the preview */
+.vc-hud {
+  font-family: var(--font-geist-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.vc-hud .rec-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #fb7185;
+  box-shadow: 0 0 8px rgba(251, 113, 133, 0.9);
+  animation: vcPulseDot 1.6s ease-out infinite;
+}
+
+/* animated render progress bar (bottom of preview) */
+.vc-render-bar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.vc-render-bar > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5cf6, #6366f1, #22d3ee);
+  transform-origin: 0% 50%;
+  animation: vcRenderFill 8s ease-in-out infinite;
+}
+.vc-render-bar > i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: vcSplashShine 1.6s linear infinite;
+}
+@keyframes vcRenderFill {
+  0% { transform: scaleX(0.06); }
+  55% { transform: scaleX(0.71); }
+  78% { transform: scaleX(0.92); }
+  88% { transform: scaleX(1); }
+  94%, 100% { transform: scaleX(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-hero-beam,
+  .vc-scanline::after,
+  .vc-render-bar > i,
+  .vc-render-bar > i::after,
+  .vc-kf-d {
+    animation: none !important;
+  }
+  .vc-render-bar > i { transform: scaleX(1) !important; }
+  .vc-hero-vortex .vr-glow,
+  .vc-hero-vortex .vr-arc,
+  .vc-hero-vortex .vr-dash {
+    animation: none !important;
+  }
+}
+
+/* ---------- keyframes ◆ (signature feature) ---------- */
+.vc-mock-kf {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #fff;
+  border-radius: 1.5px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 12px rgba(168, 85, 247, 0.8);
+  z-index: 2;
+}
+.vc-kf-demo {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--vc-card-border);
+  background: var(--vc-card-bg);
+  padding: 16px 16px 12px;
+  overflow: hidden;
+}
+.vc-kf-demo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(140px 64px at 12% 0%, rgba(139, 92, 246, 0.16), transparent 70%);
+  pointer-events: none;
+}
+.vc-kf-clip {
+  position: relative;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #8b5cf6, #6366f1 55%, #06b6d4);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+}
+.vc-kf-d {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2.5px rgba(139, 92, 246, 0.9), 0 0 14px rgba(168, 85, 247, 0.85);
+  animation: vcKfBeat 2.6s ease-in-out infinite;
+}
+.vc-kf-d:nth-child(2) { animation-delay: 0.4s; }
+.vc-kf-d:nth-child(3) { animation-delay: 0.8s; }
+@keyframes vcKfBeat {
+  0%, 100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(45deg) scale(1.35); }
+}
+.vc-tag-hot {
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
+}
+
+/* ---------- bento mini-visuals ---------- */
+.vc-karaoke {
+  background: linear-gradient(90deg, var(--vc-brand), var(--vc-brand2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  animation: vcKaraokePop 2.4s ease-in-out infinite;
+}
+@keyframes vcKaraokePop {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.14); filter: brightness(1.25); }
+}
+
+/* ---------- FAQ accordion ---------- */
+.vc-faq {
+  background: var(--vc-card-bg);
+  border: 1px solid var(--vc-card-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.vc-faq:hover { border-color: color-mix(in oklab, var(--vc-brand) 35%, transparent); }
+.vc-faq-open {
+  border-color: var(--vc-card-border-strong);
+  box-shadow: 0 12px 40px -16px var(--vc-glow);
+  background: color-mix(in oklab, var(--vc-card-bg-solid) 72%, transparent);
+}
+
+/* ---------- steps connector: film perforation strip ---------- */
+.vc-steps-line {
+  position: absolute;
+  top: 42px;
+  left: 10%;
+  right: 10%;
+  height: 10px;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--vc-brand) 45%, transparent) 2.2px, transparent 3px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- reduced motion for the V22 layer ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vc-cta-beam {
+    animation: none !important;
+    opacity: 0.8;
+  }
+}
